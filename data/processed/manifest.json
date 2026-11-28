@@ -1,0 +1,12 @@
+{
+ "seed": 0,
+ "train": 45078,
+ "val": 8999,
+ "test": 9020,
+ "sha256_raw": {
+  "train-images-idx3-ubyte": "440fcabf73cc546f",
+  "train-labels-idx1-ubyte": "3552534a0a558bbe",
+  "t10k-images-idx3-ubyte": "8d422c7b0a1c1c79",
+  "t10k-labels-idx1-ubyte": "f7ae60f92e00ec6d"
+ }
+}

@@ -1,0 +1,57 @@
+============================================================ 
+INPUT  (handwritten mosaic -> results/demo.png, panel A)
+seed=4  givens=30  injected misreads=['r1c7', 'r5c7']
+true puzzle (hidden from the system):
+ .  9  . | 6  .  1 |[7] .  . 
+ 5  .  . | .  3  . | .  .  6 
+ .  1  6 | 7  .  9 | 2  .  8 
+-------------------------------
+ .  .  . | .  9  2 | .  6  . 
+ 9  5  . | .  .  . |[4] .  . 
+ .  8  . | 4  .  7 | 3  5  . 
+-------------------------------
+ .  .  5 | .  7  . | .  .  . 
+ 3  .  . | .  4  . | .  .  . 
+ .  .  . | .  .  5 | 9  .  . 
+
+1) NN READING (blank cells found by brightness rule)
+ .  9  . | 6  .  1 |[9] .  . 
+ 5  .  . | .  3  . | .  .  6 
+ .  1  6 | 7  .  9 | 2  .  8 
+-------------------------------
+ .  .  . | .  9  2 | .  6  . 
+ 9  5  . | .  .  . |[9] .  . 
+ .  8  . | 4  .  7 | 3  5  . 
+-------------------------------
+ .  .  5 | .  7  . | .  .  . 
+ 3  .  . | .  4  . | .  .  . 
+ .  .  . | .  .  5 | 9  .  . 
+
+2) AC-3 ON THE READING: CONFLICT r1c2 vs r1c7
+   duplicate-digit pairs: [('r1c2', 'r1c7'), ('r5c1', 'r5c7'), ('r1c7', 'r5c7'), ('r1c7', 'r9c7'), ('r5c7', 'r9c7')]
+
+3) SEARCH (nn, ucs): expanded=3 generated=263 CSP goal tests=4
+   correction r1c7: read 9 -> 7  cost 1.05
+   correction r5c7: read 9 -> 4  cost 1.20
+
+4) RESULT: SOLVED after 2 correction(s)
+ 2  9  3 | 6  8  1 | 7  4  5 
+ 5  7  8 | 2  3  4 | 1  9  6 
+ 4  1  6 | 7  5  9 | 2  3  8 
+-------------------------------
+ 7  3  4 | 5  9  2 | 8  6  1 
+ 9  5  1 | 8  6  3 | 4  7  2 
+ 6  8  2 | 4  1  7 | 3  5  9 
+-------------------------------
+ 1  4  5 | 9  7  8 | 6  2  3 
+ 3  2  9 | 1  4  6 | 5  8  7 
+ 8  6  7 | 3  2  5 | 9  1  4 
+   exact solution recovered: True
+   CSP totals: assignments=79 backtracks=28 FC prunings=158 AC-3 removals=459
+
+5) CSP PRUNING on the final puzzle (static order, limit 200k):
+   BT          assignments=    571 backtracks=    520 prunings=     0 ac3_removed=   0  [solved]
+   BT+FC       assignments=    299 backtracks=    248 prunings=   812 ac3_removed=   0  [solved]
+   BT+FC+AC-3  assignments=    232 backtracks=    181 prunings=   386 ac3_removed= 319  [solved]
+
+plot saved to /home/claude/sudoku_project/results/demo.png
